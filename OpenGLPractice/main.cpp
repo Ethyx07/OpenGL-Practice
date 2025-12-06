@@ -4,6 +4,14 @@
 
 using namespace std;
 
+const char* vertexShaderSource = "#version 330 core\n"
+"layout (location = 0) in vec3 aPos;\n"
+"void main()\n"
+"{\n"
+" gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+"}\0";
+
+
 GLFWwindow* setupWindow(int width, int height, const char* windowName);
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow* window);
@@ -25,6 +33,19 @@ int main(void)
 	glBindBuffer(GL_ARRAY_BUFFER, VBO); //Binds VBO to GL_ARRAY_BUFFER
 	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
+	unsigned int vertexShader;
+	vertexShader = glCreateShader(GL_VERTEX_SHADER); //Creates our vertex shader
+	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); //Sets the shaders source as the code above
+	glCompileShader(vertexShader); //Compiles the source code for the vertex shader
+
+	int success;
+	char infoLog[512];
+	glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success); //retrieves status of shader and info log on the error
+
+	if (!success) {
+		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
+		cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
+	}
 
 	while (!glfwWindowShouldClose(window)) {
 		//Input line
