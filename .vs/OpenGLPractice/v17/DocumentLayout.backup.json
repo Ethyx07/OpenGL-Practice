@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGLPractice\\",
+  "WorkspaceRootPath": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGL-Practice\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5A7783DF-9C35-4319-BF19-A5F0C4DDBD2B}|OpenGLPractice\\OpenGLPractice.vcxproj|C:\\Users\\colla\\OneDrive\\Documents\\OpenGLPractice\\OpenGLPractice\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{5A7783DF-9C35-4319-BF19-A5F0C4DDBD2B}|OpenGLPractice\\OpenGLPractice.vcxproj|C:\\Users\\colla\\OneDrive\\Documents\\OpenGL-Practice\\OpenGLPractice\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5A7783DF-9C35-4319-BF19-A5F0C4DDBD2B}|OpenGLPractice\\OpenGLPractice.vcxproj|solutionrelative:OpenGLPractice\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -20,11 +20,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "main.cpp",
-              "DocumentMoniker": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGLPractice\\OpenGLPractice\\main.cpp",
+              "DocumentMoniker": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGL-Practice\\OpenGLPractice\\main.cpp",
               "RelativeDocumentMoniker": "OpenGLPractice\\main.cpp",
-              "ToolTip": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGLPractice\\OpenGLPractice\\main.cpp",
+              "ToolTip": "C:\\Users\\colla\\OneDrive\\Documents\\OpenGL-Practice\\OpenGLPractice\\main.cpp",
               "RelativeToolTip": "OpenGLPractice\\main.cpp",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABcAAABEAAAAAAAAAA==",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwBkAAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-12-05T22:40:53.076Z",
               "EditorCaption": ""

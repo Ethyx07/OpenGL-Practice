@@ -1,0 +1,43 @@
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+Debug/
+Release/
+x64/Debug/
+x64/Release/
+build/
+*.obj
+*.exe
+*.ilk
+*.pdb
+*.idb
+*.ipch
+*.iobj
+
+# Compiled library files
+*.lib
+*.dll
+*.exp
+*.app
+
+# CMake build folders (if you use CMake)
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Mac / Linux specific
+.DS_Store
+*.swp
