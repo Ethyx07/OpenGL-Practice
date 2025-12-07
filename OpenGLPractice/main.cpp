@@ -5,10 +5,17 @@
 using namespace std;
 
 const char* vertexShaderSource = "#version 330 core\n"
-"layout (location = 0) in vec3 aPos;\n"
+"layout (location = 0) in vec3 aPos;\n" //First part of render pipeline. Takes in single vertex as a vec3
 "void main()\n"
 "{\n"
 " gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+"}\0";
+
+const char* fragmentShaderSource = "#version 330 core\n"
+"out vec4 FragColor;\n"
+"void main()\n"
+"{\n"
+"FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
 "}\0";
 
 
@@ -28,6 +35,11 @@ int main(void)
 		0.5f, -0.5f, 0.0f,
 		0.0f, 0.5f, 0.0f
 	};
+
+	unsigned int VAO;
+	glGenVertexArrays(1, &VAO);
+	glBindVertexArray(VAO);
+	
 	unsigned int VBO; //the Vertex Buffer Objects
 	glGenBuffers(1, &VBO); 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO); //Binds VBO to GL_ARRAY_BUFFER
@@ -42,18 +54,40 @@ int main(void)
 	char infoLog[512];
 	glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success); //retrieves status of shader and info log on the error
 
-	if (!success) {
-		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-		cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
-	}
+	unsigned int fragmentShader;
+	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER); //Creates a fragment shader
+	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+	glCompileShader(fragmentShader);
+	
+	unsigned int shaderProgram;
+	shaderProgram = glCreateProgram();
+
+
+	glAttachShader(shaderProgram, vertexShader); //Attaches the shaders to the program
+	glAttachShader(shaderProgram, fragmentShader);
+	glLinkProgram(shaderProgram); //Program becomes linked and can now be called with glUseProgram(shaderProgram). Can make multiple shader programs in the future
+
+
+	glDeleteShader(vertexShader); //Objects can now be deleted as they are linked to the program
+	glDeleteShader(fragmentShader);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	glUseProgram(shaderProgram);
+
+
 
 	while (!glfwWindowShouldClose(window)) {
 		//Input line
 		processInput(window);
-
+	
 		//rendering command line
 		glClearColor(0.6f, 0.2f, 0.8f, 1.0f); //Sets the clear colour
 		glClear(GL_COLOR_BUFFER_BIT); //Clears the colour values on screen
+		glUseProgram(shaderProgram); //Sets the program to use
+		glBindVertexArray(VAO); //Binds our vertex array
+		glDrawArrays(GL_TRIANGLES, 0, 3);
 
 		//Check and call events, swap buffers
 		glfwSwapBuffers(window); //Double buffer rendering. Since its pixel by pixel it can render onto the back buffer and swap them when complete. Prevents flickering
