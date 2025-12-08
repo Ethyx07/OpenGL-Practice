@@ -11,11 +11,18 @@ const char* vertexShaderSource = "#version 330 core\n"
 " gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
 "}\0";
 
-const char* fragmentShaderSource = "#version 330 core\n"
+const char* fragmentShaderSourceOrange = "#version 330 core\n"
 "out vec4 FragColor;\n"
 "void main()\n"
 "{\n"
 "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+"}\0";
+
+const char* fragmentShaderSourceYellow = "#version 330 core\n"
+"out vec4 FragColor;\n"
+"void main()\n"
+"{\n"
+"FragColor = vec4(1.0f, 1.0f, 0.2f, 1.0f);\n"
 "}\0";
 
 
@@ -30,11 +37,15 @@ int main(void)
 		return -1;
 	}
 
-	float vertices[] = { //A set of vertices that will be rendered
+	float vertices1[] = { //A set of vertices that will be rendered
 		 -0.9f, -0.5f, 0.0f,  // left 
 		-0.0f, -0.5f, 0.0f,  // right
 		-0.45f, 0.5f, 0.0f,  // top 
 		// second triangle
+
+	};
+
+	float vertices2[] = {
 		 0.0f, -0.5f, 0.0f,  // left
 		 0.9f, -0.5f, 0.0f,  // right
 		 0.45f, 0.5f, 0.0f   // top 
@@ -43,17 +54,23 @@ int main(void)
 		0,1,3,//First triangle
 		1,2,3 //Second triangle
 	};
-	//Creates and binds VAO
-	unsigned int VAO;
-	glGenVertexArrays(1, &VAO);
-	glBindVertexArray(VAO);
 	
-	//Creates and binds VBO
-	unsigned int VBO; //the Vertex Buffer Objects
-	glGenBuffers(1, &VBO); 
-	glBindBuffer(GL_ARRAY_BUFFER, VBO); //Binds VBO to GL_ARRAY_BUFFER
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+	//Creates and binds VBO & VAO, using array to gen multiple
+	unsigned int VBOs[2], VAOs[2]; //the Vertex Buffer Objects and Vertex Array Object, as arrays to gen multiple at once
+	glGenBuffers(2, VBOs);
+	glGenVertexArrays(2, VAOs);
 
+	glBindVertexArray(VAOs[0]);
+	glBindBuffer(GL_ARRAY_BUFFER, VBOs[0]); //Binds VBO to GL_ARRAY_BUFFER
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices1), vertices1, GL_STATIC_DRAW);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	glBindVertexArray(VAOs[1]);
+	glBindBuffer(GL_ARRAY_BUFFER, VBOs[1]); //Binds VBO to GL_ARRAY_BUFFER
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices2), vertices2, GL_STATIC_DRAW);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
 	//Creates and bind EBO
 	unsigned int EBO;
 	glGenBuffers(1, &EBO);
@@ -68,24 +85,30 @@ int main(void)
 
 
 	//Creates fragment shader
-	unsigned int fragmentShader;
-	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER); //Creates a fragment shader
-	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-	glCompileShader(fragmentShader);
-	
+	unsigned int fragmentShaderOrange, fragmentShaderYellow;
+	fragmentShaderOrange = glCreateShader(GL_FRAGMENT_SHADER); //Creates a fragment shader
+	fragmentShaderYellow = glCreateShader(GL_FRAGMENT_SHADER);
+	glShaderSource(fragmentShaderOrange, 1, &fragmentShaderSourceOrange, NULL);
+	glCompileShader(fragmentShaderOrange);
+	glShaderSource(fragmentShaderYellow, 1, &fragmentShaderSourceYellow, NULL);
+	glCompileShader(fragmentShaderYellow);
 	//Creates and attaches shaders to shader program
-	unsigned int shaderProgram;
-	shaderProgram = glCreateProgram();
+	unsigned int shaderProgramOrange, shaderProgramYellow;
+	shaderProgramOrange = glCreateProgram();
+	shaderProgramYellow = glCreateProgram();
 
-	glAttachShader(shaderProgram, vertexShader); //Attaches the shaders to the program
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram); //Program becomes linked and can now be called with glUseProgram(shaderProgram). Can make multiple shader programs in the future
+	glAttachShader(shaderProgramOrange, vertexShader); //Attaches the shaders to the program
+	glAttachShader(shaderProgramOrange, fragmentShaderOrange);
+
+	glAttachShader(shaderProgramYellow, vertexShader);
+	glAttachShader(shaderProgramYellow, fragmentShaderYellow);
+	glLinkProgram(shaderProgramYellow);
+	glLinkProgram(shaderProgramOrange); //Program becomes linked and can now be called with glUseProgram(shaderProgram). Can make multiple shader programs in the future
 
 	glDeleteShader(vertexShader); //Objects can now be deleted as they are linked to the program
-	glDeleteShader(fragmentShader);
+	glDeleteShader(fragmentShaderOrange);
 
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
+
 
 
 
@@ -97,9 +120,13 @@ int main(void)
 		glClearColor(0.6f, 0.2f, 0.8f, 1.0f); //Sets the clear colour
 		glClear(GL_COLOR_BUFFER_BIT); //Clears the colour values on screen
 		
-		glUseProgram(shaderProgram); //Sets the program to use
-		glBindVertexArray(VAO); //Binds our vertex array
-		glDrawArrays(GL_TRIANGLES, 0, 6);
+		glUseProgram(shaderProgramOrange); //Sets the program to use
+		glBindVertexArray(VAOs[0]); //Binds our vertex array
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+
+		glUseProgram(shaderProgramYellow);
+		glBindVertexArray(VAOs[1]);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
 		//glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 		glBindVertexArray(0);
 
@@ -108,6 +135,10 @@ int main(void)
 		glfwSwapBuffers(window); //Double buffer rendering. Since its pixel by pixel it can render onto the back buffer and swap them when complete. Prevents flickering
 		glfwPollEvents(); //Gets any events. Inputs, window state change, etc.
 	}
+
+	glDeleteVertexArrays(2, VAOs);
+	glDeleteBuffers(2, VBOs);
+	glDeleteProgram(shaderProgramOrange);
 
 	glfwTerminate(); //Cleans all GLFW resources
 	return 0;
